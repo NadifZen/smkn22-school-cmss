@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h2>Pendaftaran PPDB Online</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+<input class="form-control"
+name="nama"
+placeholder="Nama Lengkap">
+</div>
+
+<div class="mb-3">
+<input class="form-control"
+name="nisn"
+placeholder="NISN">
+</div>
+
+<div class="mb-3">
+<input class="form-control"
+name="asal_sekolah"
+placeholder="Asal Sekolah">
+</div>
+
+<div class="mb-3">
+<input class="form-control"
+name="jurusan"
+placeholder="Jurusan">
+</div>
+
+<div class="mb-3">
+<textarea
+class="form-control"
+name="alamat"
+placeholder="Alamat">
+</textarea>
+</div>
+
+<div class="mb-3">
+<input class="form-control"
+name="whatsapp"
+placeholder="WhatsApp">
+</div>
+
+<button class="btn btn-primary">
+Daftar
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

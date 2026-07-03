@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SMKN 22 Jakarta{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="logo-section">
+
+    <div class="container d-flex align-items-center justify-content-center">
+
+        <img src="{{ url_for('static', filename='uploads/logopas.png') }}"
+             alt="Logo Sekolah">
+
+        <div class="ms-3">
+            <h1>SMKN 22 JAKARTA</h1>
+            <p>Sekolah Unggul dan Berprestasi</p>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg menu-sekolah sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-white"
+           href="/">
+            SMKN 22 Jakarta
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Beranda</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/profil">Profil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/galeri">Galeri</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/berita">Berita</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/ppdb">PPDB</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/eskul">Eskul</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link btn btn-primary text-white px-3 ms-2"
+                       href="/login">
+                        Login
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- KONTEN -->
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <h5>SMKN 22 Jakarta</h5>
+                <p>
+                    Sekolah unggulan yang menghasilkan lulusan
+                    kompeten dan siap kerja.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Menu</h5>
+
+                <p><a href="/">Beranda</a></p>
+                <p><a href="/profil">Profil</a></p>
+                <p><a href="/berita">Berita</a></p>
+                <p><a href="/ppdb">PPDB</a></p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Kontak</h5>
+
+                <p>📍 Jakarta</p>
+                <p>📞 (021) 12345678</p>
+                <p>✉ info@smkn22jakarta.sch.id</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+            © 2026 SMKN 22 Jakarta. All Rights Reserved.
+        </div>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

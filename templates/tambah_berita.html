@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2>Tambah Berita</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <input type="text"
+                   name="judul"
+                   class="form-control"
+                   placeholder="Judul Berita"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <textarea name="isi"
+                      class="form-control"
+                      rows="5"
+                      placeholder="Isi Berita"
+                      required></textarea>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Simpan
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

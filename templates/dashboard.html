@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="mb-4">
+        Dashboard Admin
+    </h1>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card text-white bg-primary shadow p-3">
+                <h5>Total Pendaftar</h5>
+                <h1>{{ jumlah_ppdb }}</h1>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success shadow p-3">
+                <h5>Total Berita</h5>
+                <h1>{{ jumlah_berita }}</h1>
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="my-4">
+
+    <a href="/tambah-berita"
+       class="btn btn-primary">
+       Tambah Berita
+    </a>
+
+    <a href="/data-pendaftar"
+       class="btn btn-success">
+       Data PPDB
+    </a>
+
+    <a href="/eskul" class="btn btn-warning">
+        Data Eskul
+    </a>
+
+<a href="/logout"
+   class="btn btn-danger">
+   Logout
+</a>
+
+<hr class="my-5">
+
+<h3>Upload Foto Galeri</h3>
+
+<form method="POST"
+      action="/tambah_galeri"
+      enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <input type="text"
+               name="judul"
+               class="form-control"
+               placeholder="Judul Foto"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <input type="file"
+               name="gambar"
+               class="form-control"
+               required>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Upload Foto
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

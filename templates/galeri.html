@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="text-center my-4">
+        Galeri Sekolah
+    </h1>
+
+    <div class="row">
+
+        {% for foto in data %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow">
+
+                <img src="{{ url_for('static', filename='uploads/' + foto.gambar) }}"
+                     class="card-img-top"
+                     style="height:250px; object-fit:cover;">
+
+                <div class="card-body text-center">
+
+                    <h5>{{ foto.judul }}</h5>
+
+                    <a href="{{ url_for('edit_galeri', id=foto.id) }}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="{{ url_for('hapus_galeri', id=foto.id) }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Yakin ingin menghapus foto ini?')">
+                        Hapus
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

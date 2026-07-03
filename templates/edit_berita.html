@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Edit Berita</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label>Judul</label>
+            <input type="text"
+                   name="judul"
+                   class="form-control"
+                   value="{{ berita.judul }}">
+        </div>
+
+        <div class="mb-3">
+            <label>Isi Berita</label>
+            <textarea name="isi"
+                      class="form-control"
+                      rows="5">{{ berita.isi }}</textarea>
+        </div>
+
+        <button class="btn btn-success">
+            Simpan Perubahan
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

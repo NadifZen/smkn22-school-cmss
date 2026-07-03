@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Ekstrakurikuler SMKN 22 Jakarta</h1>
+        <p class="text-muted">
+            Kembangkan bakat dan minatmu melalui kegiatan ekstrakurikuler.
+        </p>
+    </div>
+
+    <!-- Form Tambah Eskul -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Tambah Ekstrakurikuler</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST"
+                  action="/tambah_eskul"
+                  enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <input type="text"
+                           name="nama"
+                           class="form-control"
+                           placeholder="Nama Eskul"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text"
+                           name="pembina"
+                           class="form-control"
+                           placeholder="Pembina"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <textarea name="deskripsi"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Deskripsi"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <input type="file"
+                           name="gambar"
+                           class="form-control"
+                           accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Simpan
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Data Eskul -->
+    <div class="row">
+
+        {% for e in data %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100 border-0">
+
+                {% if e.gambar %}
+                <img src="{{ url_for('static', filename='uploads/' + e.gambar) }}"
+                     class="card-img-top"
+                     style="height:220px; object-fit:cover;">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h4 class="text-primary">
+                        {{ e.nama }}
+                    </h4>
+
+                    <p>
+                        <strong>Pembina :</strong>
+                        {{ e.pembina }}
+                    </p>
+
+                    <p class="text-muted">
+                        {{ e.deskripsi }}
+                    </p>
+
+                </div>
+
+                <div class="card-footer bg-white border-0">
+
+                    <a href="{{ url_for('edit_eskul', id=e.id) }}"
+                       class="btn btn-warning btn-sm">
+                        ✏ Edit
+                    </a>
+
+                    <a href="{{ url_for('hapus_eskul', id=e.id) }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Yakin ingin menghapus ekstrakurikuler ini?')">
+                        🗑 Hapus
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
